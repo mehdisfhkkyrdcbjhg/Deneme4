@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+body{
+    height:100vh;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:
+    radial-gradient(circle at center,
+    #fff8fb 0%,
+    #ffe7f0 40%,
+    #f3e8ff 70%,
+    #e6f0ff 100%);
+    font-family:'Dancing Script',cursive;
+}
+/* PARILTILAR */
+.sparkle{
+    position:absolute;
+    width:6px;
+    height:6px;
+    border-radius:50%;
+    background:white;
+    opacity:.5;
+    animation:float 8s linear infinite;
+}
+@keyframes float{
+    from{
+        transform:translateY(100vh);
+        opacity:0;
+    }
+    20%{
+        opacity:.8;
+    }
+    to{
+        transform:translateY(-120vh);
+        opacity:0;
+    }
+}
+/* SAHNE */
+.scene{
+    width:700px;
+    height:600px;
+    position:relative;
+}
+/* ZARF */
+.envelope{
+    position:absolute;
+    left:50%;
+    bottom:50px;
+    transform:translateX(-50%);
+    width:420px;
+    height:280px;
+    cursor:pointer;
+    perspective:1000px;
+}
+.back{
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:#fafafa;
+    border:2px solid #dcdcdc;
+    border-radius:8px;
+    z-index:1;
+}
+/* KAPAK */
+.flap{
+    position:absolute;
+    top:0;
+    left:0;
+    width:0;
+    height:0;
+    border-left:210px solid transparent;
+    border-right:210px solid transparent;
+    border-top:150px solid #ececec;
+    transform-origin:top center;
+    transition:1.3s ease;
+    z-index:5;
+}
+.open .flap{
+    transform:rotateX(180deg);
+}
+/* ÖN KISIM */
+.front{
+    position:absolute;
+    bottom:0;
+    width:100%;
+    height:180px;
+    background:#f5f5f5;
+    border:2px solid #dcdcdc;
+    z-index:4;
+}
+/* KAĞIT */
+.paper{
+    position:absolute;
+    left:50%;
+    bottom:80px;
+    transform:translateX(-50%);
+    width:330px;
+    height:420px;
+    background:white;
+    border-radius:10px;
+    box-shadow:
+    0 20px 40px rgba(0,0,0,.15);
+    z-index:2;
+    transform-origin:bottom center;
+    clip-path: inset(320px 0 0 0);
+    transition:
+    clip-path 2.3s ease,
+    transform 2.3s ease;
+}
+.paper.show{
+    clip-path: inset(0 0 0 0);
+    transform:
+    translateX(-50%)
+    translateY(-170px)
+    scale(1.08);
+}
+/* İÇERİK */
+.content{
+    padding:35px;
+    color:#444;
+    font-size:30px;
+    line-height:1.7;
+}
+.cursor{
+    display:inline-block;
+    width:2px;
+    height:30px;
+    background:#444;
+    animation:blink .8s infinite;
+}
+@keyframes blink{
+    50%{opacity:0;}
+}
+.end{
+    opacity:0;
+    text-align:center;
+    font-size:50px;
+    margin-top:20px;
+}
+.end.show{
+    opacity:1;
+    animation:pulse 1.2s infinite;
+}
+@keyframes pulse{
+    50%{
+        transform:scale(1.2);
+    }
+}
+.title{
+    position:absolute;
+    width:100%;
+    text-align:center;
+    top:30px;
+    color:#666;
+    font-size:30px;
+}
+</style>
+</head>
+<body>
+<div class="title">
+💌 Zarfa Dokun
+</div>
+<!-- PARILTILAR -->
+<div class="sparkle" style="left:10%;animation-duration:7s;"></div>
+<div class="sparkle" style="left:25%;animation-duration:9s;"></div>
+<div class="sparkle" style="left:45%;animation-duration:8s;"></div>
+<div class="sparkle" style="left:65%;animation-duration:10s;"></div>
+<div class="sparkle" style="left:85%;animation-duration:7s;"></div>
+<div class="scene">
+<div class="envelope" id="env" onclick="openLetter()">
+    <div class="paper" id="paper">
+        <div class="content">
+            <span id="text"></span>
+            <span class="cursor" id="cursor"></span>
+            <div class="end" id="heart">
+                ❤️
+            </div>
+        </div>
+    </div>
+    <div class="back"></div>
+    <div class="flap"></div>
+    <div class="front"></div>
+</div>
+</div>
+<script>
+const message = `
+Sevgili irem:
+Bu akşamki tartışma yüzünden özür dilerim.
+Ben senin yanlış yapmandan endişelenmemiştim elbiseden dolayıda bi endişem yoktu sana yakışacağına emindim neden onları söyledim bilmiyorum “düşündüğümden daha iyi olmuş” dediğimde düşündüğüm şeylerden yanlış bahsettim. dediğin doğru kendimle çeliştim ama her iki çelişme durumunda da seni düşündüm yaptığım hataydı farkındayım ve zaten bu hatalar yüzünden hep mağdur düşüyorum. Elimde olan bi durum değil gibi, bu yüzdende beni affetmeni beklemiyorum, sana iyi gelmek isterken daha da kötü hissettirdim ama bilerek değildi. Böyle biri olmama ne sebep oldu bilmiyorum kararları net sözü tek biriydim ama son zamanlarda kendimden şüphe duyuyorum. Bu durumdayken sana da iyi gelemiyorum sanırım, bu vazgeçtiğimin haberi değil bu sadece bir adım geriye attığımı söylemenin bi yolu ben hala burda olacağım ama daha fazla yaklaşamayacağım çünkü bu haldeyken yaklaşırsam sana iyi hissettirmeyebilirim. Yaptıklarımdan dediklerimden utandım mesajlara baktığımda bunları ben mi dedim dedirtti resmen. Fotoğrafların silindi için rahat olsun elbisende çok güzel hayırlı olsun güle güle giy inşallah. Yine herşey söz verdiğim gibi sadece biraz geride durmam gerektiğini düşünüyorum halen bi konuda konuşmak yada yardım almak istersen burdayım. Hala seni seviyorum ve saygını koruyacağım. Ben iyi değilim sebebini bulup çözeceğim ama biraz zamana ihtiyacım olabilir. Karanlık biyerde gibiyim yeni olmadı ama yeni etkisini gösteriyor. Tekrar özür dilerim sana bunu yaşatmak istememiştim. Kendine iyi bak görüşmek dileğiyle, goodbyy… ♾️♥️
+`;
+let index = 0;
+let opened = false;
+function typeWriter(){
+    if(index < message.length){
+        document.getElementById("text").innerHTML +=
+        message.charAt(index);
+        index++;
+        setTimeout(typeWriter,18);
+    }else{
+        document.getElementById("cursor").style.display="none";
+        document
+        .getElementById("heart")
+        .classList.add("show");
+    }
+}
+function openLetter(){
+    if(opened) return;
+    opened = true;
+    document
+    .getElementById("env")
+    .classList.add("open");
+    setTimeout(()=>{
+        document
+        .getElementById("paper")
+        .classList.add("show");
+    },500);
+    setTimeout(()=>{
+        typeWriter();
+    },2800);
+}
+</script>
+</body>
+</html>
+``
